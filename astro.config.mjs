@@ -7,9 +7,10 @@ export default defineConfig({
     assets: 'static'
   },
   //Deploy normal project
-  base: '/projects/',
-  site: 'https://dominicnikolai.github.io/projects/'
-
+  base: import.meta.env.DEV ? undefined : '/projects/',
+  site: import.meta.env.DEV
+    ? 'http://localhost:4321/'
+    : 'https://dominicnikolai.github.io/projects/'
 
   //Localhost
   // site: 'http://localhost:4321/'
